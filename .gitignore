@@ -1,0 +1,30 @@
+# ╔══════════════════════════════════════════════════════════════════════════════╗
+# ║  📁 FILE: .gitignore                                                       ║
+# ║  📋 THỨ TỰ TẠO: FILE SỐ 4 (Tạo trước khi git init)                        ║
+# ║                                                                            ║
+# ║  🎯 MỤC ĐÍCH:                                                              ║
+# ║  - Nói cho Git biết KHÔNG THEO DÕI các file/folder này                     ║
+# ║  - Các file này sẽ KHÔNG được push lên GitHub                              ║
+# ║  - Vì chúng là file tự generate hoặc file riêng tư                         ║
+# ╚══════════════════════════════════════════════════════════════════════════════╝
+
+# vendor/ = thư mục chứa code của các package Composer tải về
+# → Không push lên GitHub vì người dùng sẽ tự chạy "composer install" để tải
+/vendor/
+
+# composer.lock = ghi lại phiên bản chính xác của mỗi dependency
+# → Với "library" thì KHÔNG nên commit file này (để user tự chọn version)
+# → Với "project" thì NÊN commit (để mọi người dùng cùng version)
+composer.lock
+
+# composer.phar = file thực thi Composer (chỉ dùng local, không cần push)
+composer.phar
+
+# Các thư mục cấu hình của IDE → mỗi người dùng IDE khác nhau
+.idea/
+.vscode/
+
+# File tạm và file hệ thống → không liên quan đến code
+*.cache
+.DS_Store
+Thumbs.db

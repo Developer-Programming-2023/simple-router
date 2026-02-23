@@ -1,0 +1,35 @@
+# ╔══════════════════════════════════════════════════════════════════════════════╗
+# ║  📁 FILE: examples/.htaccess                                               ║
+# ║  📋 THỨ TỰ TẠO: FILE SỐ 7 (Tạo trước examples/test.php)                   ║
+# ║                                                                            ║
+# ║  🎯 MỤC ĐÍCH:                                                              ║
+# ║  - Cấu hình Apache server để MỌI request đều đi qua index.php              ║
+# ║  - Nếu không có file này, Apache sẽ tìm file/folder theo URL               ║
+# ║  - Ví dụ: /test → Apache tìm file "test" → không thấy → lỗi 404           ║
+# ║  - Có file này: /test → Apache chuyển sang index.php → Router xử lý        ║
+# ║                                                                            ║
+# ║  💡 KHI NÀO CẦN?                                                           ║
+# ║  - Chỉ cần khi dùng Apache (XAMPP, LAMP, shared hosting)                    ║
+# ║  - Nếu dùng PHP built-in server: php -S localhost:8000 → không cần          ║
+# ║  - Nếu dùng Nginx → cần cấu hình riêng trong nginx.conf                    ║
+# ╚══════════════════════════════════════════════════════════════════════════════╝
+
+# Bật module rewrite (chuyển hướng URL)
+RewriteEngine On
+
+# Đường dẫn gốc của website (/ = root)
+RewriteBase /
+
+# Điều kiện 1: Nếu URL KHÔNG phải là thư mục thật sự tồn tại
+# Ví dụ: /images/ là thư mục thật → bỏ qua, không rewrite
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Điều kiện 2: Nếu URL KHÔNG phải là file thật sự tồn tại
+# Ví dụ: /style.css là file thật → bỏ qua, phục vụ file bình thường
+RewriteCond %{REQUEST_FILENAME} !-f
+
+# Quy tắc: Chuyển TẤT CẢ request sang index.php
+# ^(.+)$    = bắt mọi URL có ít nhất 1 ký tự
+# index.php = chuyển đến file index.php
+# [QSA,L]   = QSA: giữ query string (?key=value), L: dừng rewrite tại đây
+RewriteRule ^(.+)$ index.php [QSA,L]

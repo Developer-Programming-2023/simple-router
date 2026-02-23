@@ -1,0 +1,31 @@
+# ╔══════════════════════════════════════════════════════════════════════════════╗
+# ║  📁 FILE: .htaccess                                                        ║
+# ║  📋 THỨ TỰ TẠO: FILE SỐ 3 (Tạo sau composer.json)                         ║
+# ║                                                                            ║
+# ║  🎯 MỤC ĐÍCH:                                                              ║
+# ║  - Cấu hình Apache server để MỌI request đều đi qua index.php              ║
+# ║  - Nếu không có file này, Apache sẽ tìm file/folder theo URL               ║
+# ║  - Ví dụ: /test → Apache tìm file "test" → không thấy → lỗi 404           ║
+# ║  - Có file này: /test → Apache chuyển sang index.php → Router xử lý        ║
+# ║                                                                            ║
+# ║  💡 KHI NÀO CẦN?                                                           ║
+# ║  - Chỉ cần khi dùng Apache (XAMPP, LAMP, shared hosting)                    ║
+# ║  - Nếu dùng PHP built-in server: php -S localhost:8000 → không cần          ║
+# ║  - Nếu dùng Nginx → cần cấu hình riêng trong nginx.conf                    ║
+# ╚══════════════════════════════════════════════════════════════════════════════╝
+
+# Bật module rewrite (chuyển hướng URL)
+RewriteEngine On
+
+# Đường dẫn gốc của website (/ = root)
+RewriteBase /
+
+# Điều kiện 1: Nếu URL KHÔNG phải là thư mục thật sự tồn tại
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Điều kiện 2: Nếu URL KHÔNG phải là file thật sự tồn tại
+RewriteCond %{REQUEST_FILENAME} !-f
+
+# Quy tắc: Chuyển TẤT CẢ request sang index.php
+# [QSA,L] = QSA: giữ query string, L: dừng rewrite tại đây
+RewriteRule ^(.+)$ index.php [QSA,L]

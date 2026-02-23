@@ -1,0 +1,57 @@
+{
+  "_comment_1": "╔══════════════════════════════════════════════════════════════╗",
+  "_comment_2": "║  📁 FILE: composer.json                                     ║",
+  "_comment_3": "║  📋 THỨ TỰ TẠO: FILE SỐ 2 (Tạo sau src/Router.php)         ║",
+  "_comment_4": "║                                                             ║",
+  "_comment_5": "║  🎯 MỤC ĐÍCH:                                               ║",
+  "_comment_6": "║  - 'Thẻ căn cước' của package, mô tả mọi thông tin          ║",
+  "_comment_7": "║  - Packagist đọc file này để biết package của bạn           ║",
+  "_comment_8": "║  - Composer dùng file này để autoload class                 ║",
+  "_comment_9": "║                                                             ║",
+  "_comment_10": "║  💡 TẠO BẰNG LỆNH: composer init (trả lời từng câu hỏi)   ║",
+  "_comment_11": "║     HOẶC tự viết tay như file này                           ║",
+  "_comment_12": "╚══════════════════════════════════════════════════════════════╝",
+  "name": "developer-programming-2023/simple-router",
+  "_explain_name": "Tên package: vendor-name/package-name (GitHub username/tên package)",
+  "description": "A simple and lightweight PHP router for handling HTTP requests.",
+  "_explain_description": "Mô tả ngắn gọn package làm gì - hiển thị trên Packagist",
+  "type": "library",
+  "_explain_type": "Loại package: library (thư viện), project, metapackage, composer-plugin",
+  "keywords": [
+    "php",
+    "router",
+    "routing",
+    "simple-router",
+    "http",
+    "lightweight"
+  ],
+  "_explain_keywords": "Từ khóa giúp người dùng tìm thấy package trên Packagist",
+  "license": "MIT",
+  "_explain_license": "Giấy phép mã nguồn mở: MIT cho phép dùng tự do, cần phổ biến nhất",
+  "authors": [
+    {
+      "name": "Developer-Programming-2023",
+      "email": "developer@example.com"
+    }
+  ],
+  "_explain_authors": "Thông tin tác giả - đổi email thành email thật trước khi publish",
+  "require": {
+    "php": ">=8.0"
+  },
+  "_explain_require": "Yêu cầu: PHP >= 8.0 (vì dùng type hints). Nếu dùng thư viện khác thì thêm ở đây",
+  "autoload": {
+    "psr-4": {
+      "DevProgramming\\SimpleRouter\\": "src/"
+    }
+  },
+  "_explain_autoload": "QUAN TRỌNG NHẤT! Liên kết namespace với thư mục: DevProgramming\\SimpleRouter\\ → src/",
+  "autoload-dev": {
+    "psr-4": {
+      "DevProgramming\\SimpleRouter\\Tests\\": "tests/"
+    }
+  },
+  "_explain_autoload_dev": "Autoload cho testing (chỉ dùng khi phát triển, không cài cho user)",
+  "minimum-stability": "stable",
+  "prefer-stable": true,
+  "_explain_stability": "Chỉ dùng các phiên bản ổn định, tránh bản beta/alpha"
+}
